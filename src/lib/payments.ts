@@ -341,8 +341,7 @@ function localVerifySolanaPayment(
     const isValidSignature = ed25519.verify(
       ownerSignature.signature,
       messageBytes,
-      ownerMeta.pubkey.toBytes()
-    );
+      ownerMeta.pubkey.toBytes(), { zip215: false });
     if (!isValidSignature) {
       return false;
     }
